@@ -1,2 +1,4 @@
-**/CMUgraphicsLib/** linguist-vendored
+GridRunners/CMUgraphicsLib/* linguist-vendored
+GridRunners/CMUgraphicsLib/jpeg/* linguist-vendored
+*.c linguist-vendored
 *.h linguist-language=C++
