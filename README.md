@@ -1,108 +1,118 @@
-# GridRunners Game (CMPG102 — OOP C++ Project)
+<div align="center">
 
-A 4-player object-oriented board game built in **C++** using the **CMUgraphics** 2D graphics library for the **CMPG102 — Programming Techniques (Fall 2026)** course at the **Faculty of Engineering, Cairo University (Computer Engineering Department)**.
+# GridRunners
 
-Players design a custom 9×11 grid (Cells `1` to `99`) filled with **Multi-Node Elevators** and **Program Cards**, then switch to Play Mode to race to **Cell 99** while managing their coin wallets, turns, and strategic card effects.
+**A 4-player object-oriented board game built in C++ with the CMUgraphics 2D library**
+
+![C++](https://img.shields.io/badge/Language-C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![OOP](https://img.shields.io/badge/Architecture-Object--Oriented-2EA44F?style=for-the-badge)
+![Visual Studio](https://img.shields.io/badge/IDE-Visual%20Studio-5C2D91?style=for-the-badge&logo=visualstudio&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows%20(Win32)-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+
+[Overview](#overview) • [Screenshots](#screenshots) • [Features](#features) • [Program Cards](#program-cards) • [Architecture](#architecture) • [Getting Started](#getting-started) • [Team](#team)
+
+</div>
+
+---
+
+## Overview
+
+**GridRunners** is a strategic 4-player board game played across a customizable **9×11 grid** (Cells `1` to `99`). Players first design a custom arena using **Multi-Node Elevators** and **Program Cards**, then switch to **Play Mode** to race toward **Cell 99** while managing coin wallets, turn bans, bypass fees, and tactical card effects.
 
 ---
 
 ## Screenshots
 
-### Design Mode — Sample Grids
-| Sample Grid 1 | Sample Grid 2 |
+| Play Mode — Live Match & Active-Turn HUD | Design Mode — Grid Layout 1 |
 | :---: | :---: |
-| ![Sample Grid 1](Sample_Grids/Sample_Grid_1.png) | ![Sample Grid 2](Sample_Grids/Sample_Grid_2.png) |
+| ![Play Mode](docs/play_mode_preview.png) | ![Sample Grid 1](Sample_Grids/Sample_Grid_1.png) |
 
-| Sample Grid 3 | Play Mode (Live Turn & HUD Highlighting) |
+| Design Mode — Grid Layout 2 | Design Mode — Grid Layout 3 |
 | :---: | :---: |
-| ![Sample Grid 3](Sample_Grids/Sample_Grid_3.png) | ![Play Mode](docs/play_mode_preview.png) |
+| ![Sample Grid 2](Sample_Grids/Sample_Grid_2.png) | ![Sample Grid 3](Sample_Grids/Sample_Grid_3.png) |
 
 ---
 
 ## Features
 
 ### Design Mode
-- **Add Elevator:** Connect a source elevator to 1–4 exit elevators (placed in Rows 2–8) forming a symmetric bi-directional elevator network (`formElevatorsGroup`).
-- **Add Program Card:** Place cards on valid empty cells (`2` to `98`) with interactive prompts and full validation.
-- **Cancel Support (`Cancel` Icon / `ESC`):** Cleanly cancel ongoing Design Mode placement/input actions at any step without memory leaks.
-- **Copy, Cut & Paste Card:** Polymorphic clipboard operations via `Card::Clone()`, supporting one-time paste and automatic card restoration (`RestoreCutCard`) if a cut card is not pasted.
-- **Delete Game Object:** Remove cards or elevators cleanly (automatically detaching deleted elevators from any connected elevator groups).
-- **Save & Open Grid:** Persist and reload full grid layouts (elevators, links, cards, and parameters) using text files (`Sample_Grids/*.txt`).
-- **Switch to Play Mode:** Reset match state and transition into gameplay.
+- **Multi-Node Elevators:** Connect a source elevator to `1–4` exit elevators (Rows `2–8`) forming a symmetric bi-directional elevator network.
+- **Program Card Placement:** Place cards on valid empty cells (`2–98`) with interactive parameter validation.
+- **Clipboard Operations:** Full **Copy**, **Cut**, and one-time **Paste** powered by polymorphic cloning (`Card::Clone()`), including automatic restoration of unpasted cut cards.
+- **Object Deletion:** Remove cards or elevators while cleanly detaching deleted nodes from connected elevator groups.
+- **Save & Open Grids:** Serialize and reload complete grid configurations via text files (samples included in `Sample_Grids/`).
+- **Graceful Cancellation:** Cancel ongoing placement or parameter prompts anytime via the **Cancel** toolbar icon or `ESC`.
 
 ### Play Mode
-- **4-Player Turn Loop (`P0`–`P3`):** Real-time top-right HUD displaying each player's wallet (`W`), step/cell (`S`), and turn count (`T`) with active-turn color highlighting.
-- **Roll Dice:** Random roll (`1`–`6`) advancing the player and triggering cell objects.
-- **Input Dice Value:** Choose a specific dice value (`1`–`6`) for a `5 * t` coin fee, with automatic fallback to normal `Roll Dice` if coins are insufficient.
-- **Wallet Recharging Rule:** Every 4th turn recharges `10 * dice` coins instead of moving (or `30` coins once cumulative cancelled turns reach `>= 4`). Zero-coin players stay locked until recharge.
-- **Multi-Node Elevators:** Randomly select a connected exit elevator; includes the **20-coin Downward Bypass Fee** prompt to cancel downward moves.
-- **Winning Condition:** Full-round completion once any player reaches Cell `99`, resolved by highest wallet coins and fewest steps as tie-breaker.
-- **New Game & Switch to Design Mode:** Reset match state or return to editing the grid.
-
-### Implemented Program Cards
-| Card | Effect | Design Parameters |
-| :---: | :--- | :--- |
-| **Card 1** | Deducts coins from the landing player's wallet | Deduction amount (`> 0`) |
-| **Card 2** | Adds bonus coins to the landing player's wallet | Bonus amount (`> 0`) |
-| **Card 3** | Bans the landing player for their next 2 execution turns | None |
-| **Card 4** | Grants an immediate additional execution turn | None |
-| **Card 5** | Moves player forward by a specified number of steps | Step count (`> 0`) |
-| **Card 6** | Moves player backward by a specified number of steps | Step count (`> 0`) |
-| **Card 7** | *(Bonus)* Swaps grid position with the next player in turn | None |
-| **Card 9** | *(Bonus)* Steals 10% of coins from all competing players | None |
+- **Live Turn-Based HUD:** Tracks all 4 players (`P0`–`P3`) in the top bar with Wallet (`W`), Step/Cell (`S`), Turn Count (`T`), and active-player color highlighting.
+- **Dice Actions:** Roll a random `1–6` dice value or spend `5 × t` coins via **Input Dice Value** (with automatic fallback to a normal roll if coins are insufficient).
+- **Wallet Recharging Rule:** Every 4th turn recharges `10 × dice` coins instead of moving (or `30` coins once cumulative cancelled turns reach `>= 4`). Zero-coin players stay locked until their next recharge.
+- **Downward Bypass Fee:** Stepping onto an elevator picks a connected exit randomly; downward moves offer a `20`-coin bypass option to cancel the drop and stay in place.
+- **Full-Round Win Condition:** Once any player reaches Cell `99`, all remaining players complete the round; ties are broken by highest wallet balance, then fewest steps.
+- **Session Controls:** Start a **New Game** at any time or switch seamlessly back to **Design Mode**.
 
 ---
 
-## OOP Architecture
+## Program Cards
 
-The codebase strictly separates UI, application dispatch, grid state, and game objects:
+| Card | Effect | Design Input |
+| :---: | :--- | :--- |
+| **Card 1** | Deducts coins from the landing player's wallet | Deduction amount (`> 0`) |
+| **Card 2** | Adds bonus coins to the landing player's wallet | Bonus amount (`> 0`) |
+| **Card 3** | Bans the landing player from their next 2 execution turns | — |
+| **Card 4** | Grants the landing player an immediate additional turn | — |
+| **Card 5** | Advances the player forward by a specified number of cells | Step count (`> 0`) |
+| **Card 6** | Moves the player backward by a specified number of cells | Step count (`> 0`) |
+| **Card 7** | Swaps grid positions with the next player in turn order | — |
+| **Card 9** | Steals 10% of coins from all competing players | — |
+
+---
+
+## Architecture
+
+The project applies strict **Object-Oriented Design** principles:
+- **Polymorphism & Abstract Base Classes:** `Action`, `GameObject`, and `Card` define virtual interfaces implemented by every concrete command and board item.
+- **Encapsulation & Class Responsibilities:** `Grid` exclusively manages `CellList` and `PlayerList`, preventing external direct access.
+- **GUI Isolation:** All rendering and input handling are strictly encapsulated inside `Output` and `Input` over `CMUgraphicsLib`.
 
 ```text
-ApplicationManager ──► Input / Output (Exclusive CMUgraphics access)
-        │
-        ├──► Action (Abstract)
-        │      ├── AddElevatorAction, AddCardAction, DeleteGameObjectAction
-        │      ├── CopyCardAction, CutCardAction, PasteCardAction
-        │      ├── SaveGridAction, OpenGridAction
-        │      ├── SwitchToPlayModeAction, SwitchToDesignModeAction
-        │      └── RollDiceAction, InputDiceValueAction, NewGameAction
-        │
-        └──► Grid (Owns 9x11 CellList & 4 Players)
-               ├── Player
-               └── Cell ──► GameObject (Abstract)
-                              ├── Elevator
-                              └── Card (Abstract) ──► CardOne..CardSix, CardSeven, CardNine
+ApplicationManager
+ ├── Input / Output        (Exclusive CMUgraphics GUI boundary)
+ ├── Action                (Design & Play Mode command hierarchy)
+ │    ├── AddElevatorAction, AddCardAction, DeleteGameObjectAction
+ │    ├── CopyCardAction, CutCardAction, PasteCardAction
+ │    ├── SaveGridAction, OpenGridAction, SwitchToPlayModeAction, SwitchToDesignModeAction
+ │    └── RollDiceAction, InputDiceValueAction, NewGameAction
+ └── Grid                  (9x11 CellList & 4 Players)
+      ├── Player
+      └── Cell ──► GameObject
+                    ├── Elevator
+                    └── Card ──► CardOne .. CardSix, CardSeven, CardNine
 ```
 
 ---
 
-## Getting Started (Windows / Visual Studio)
+## Getting Started
 
 ### Prerequisites
-- Windows with **Visual Studio** (2019 / 2022 / 2026) and the **Desktop development with C++** workload.
+- Windows OS
+- **Visual Studio** (`2019`, `2022`, or `2026`) with the **Desktop development with C++** workload
 
 ### Build & Run
 1. Clone the repository:
    ```bash
    git clone https://github.com/ixyehia/GridRunners-Game.git
-   cd <repo-name>
+   cd GridRunners-Game
    ```
-2. Open `PT-Project.sln` in Visual Studio.
-   - *(If your Visual Studio version prompts to retarget the platform toolset from `v145`, accept the prompt to match your installed toolset.)*
-3. Select **Debug | Win32** (or **Release | Win32**) and press **`Ctrl + F5`** to build and run.
-4. Keep the working directory at the repository root so `images\` assets and `Sample_Grids\` load properly.
+2. Open `PT-Project.sln` in Visual Studio *(accept the toolset retarget prompt if using an older VS version)*.
+3. Select **Debug | Win32** (or **Release | Win32**) and press **`Ctrl + F5`** to build and launch.
+4. Load any ready-made grid in Design Mode via **Open Grid** (e.g., `Sample_Grids/Sample_Grid_1.txt`).
 
 ---
 
-## Sample Grids Included
-Pre-built grids ready to load via **Open Grid** in Design Mode:
-- `Sample_Grids/Sample_Grid_1.txt`
-- `Sample_Grids/Sample_Grid_2.txt`
-- `Sample_Grids/Sample_Grid_3.txt`
+## Team
 
----
-
-## Team 15
-- **Yassin Mohamed Abdelaty** — Player Logic, Play Mode Actions, Delete Object & Input Validation
-- **Yehia Mahmoud Yehia** — Card System (`CardOne`–`CardSix`, `CardSeven`, `CardNine`), `AddCardAction`, Cancel Support & Phase 1 Integration
-- **Mostafa Mansour Fattouh** — Multi-Node Elevators Setup, Grid Save/Open Persistence, Mode Switching & Clipboard (`Copy`/`Cut`/`Paste`)
+**Team 15** — CMPG102 (Programming Techniques), Computer Engineering Department, Cairo University:
+- **Yassin Mohamed Abdelaty**
+- **Yehia Mahmoud Yehia**
+- **Mostafa Mansour Fattouh**
