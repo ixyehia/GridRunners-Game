@@ -38,3 +38,4 @@ enum ObjectType // Used for SaveAll in Grid
 };
 
 #endif
+
