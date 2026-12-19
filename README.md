@@ -169,11 +169,11 @@ flowchart LR
 
 | Play Mode — Live HUD & Turn Highlight | Design Mode — Sample Grid 1 |
 | :---: | :---: |
-| ![Play Mode](docs/play_mode_preview.png) | ![Sample Grid 1](Sample_Grids/Sample_Grid_1.png) |
+| ![Play Mode](docs/play_mode_preview.png) | ![Sample Grid 1](GridRunners/Sample_Grids/Sample_Grid_1.png) |
 
 | Design Mode — Sample Grid 2 | Design Mode — Sample Grid 3 |
 | :---: | :---: |
-| ![Sample Grid 2](Sample_Grids/Sample_Grid_2.png) | ![Sample Grid 3](Sample_Grids/Sample_Grid_3.png) |
+| ![Sample Grid 2](GridRunners/Sample_Grids/Sample_Grid_2.png) | ![Sample Grid 3](GridRunners/Sample_Grids/Sample_Grid_3.png) |
 
 ---
 
@@ -193,19 +193,21 @@ flowchart LR
 ### Repository Structure
 ```text
 GridRunners-Game/
- ├── PT-Project.sln / .vcxproj     # Visual Studio solution & project files
- ├── Main.cpp                      # Application entry loop
- ├── ApplicationManager.*          # Action lifecycle & dispatch
- ├── Action.*                      # Abstract base & 13 concrete Design/Play actions
- ├── Grid.* / Cell.* / CellPosition.* # 9x11 mainframe state & coordinate math
- ├── Player.*                      # Turn tracking, wallet economy & movement rules
- ├── GameObject.* / Elevator.*     # Multi-node elevator network & bypass rule
- ├── Card.* / CardOne..CardNine.*  # Polymorphic program cards (1–6, 7, 9)
- ├── Input.* / Output.*            # Exclusive CMUgraphics GUI boundary
- ├── CMUgraphicsLib/               # 2D graphics & Win32 event library
- ├── images/                       # Toolbar & game object JPEG icons
- ├── Sample_Grids/                 # 3 ready-to-load arenas & screenshots
- └── docs/                         # README banner, gameplay GIF & Play Mode preview
+ ├── README.md
+ ├── docs/                               # README banner, gameplay GIF & Play Mode preview
+ └── GridRunners/                        # Visual Studio C++ solution & source directory
+      ├── PT-Project.sln / .vcxproj      # Solution & project files
+      ├── Main.cpp                       # Application entry loop
+      ├── ApplicationManager.*           # Action lifecycle & dispatch
+      ├── Action.*                       # Abstract base & 13 concrete Design/Play actions
+      ├── Grid.* / Cell.* / CellPosition.* # 9x11 mainframe state & coordinate math
+      ├── Player.*                       # Turn tracking, wallet economy & movement rules
+      ├── GameObject.* / Elevator.*      # Multi-node elevator network & bypass rule
+      ├── Card.* / CardOne..CardNine.*   # Polymorphic program cards (1–6, 7, 9)
+      ├── Input.* / Output.*             # Exclusive CMUgraphics GUI boundary
+      ├── CMUgraphicsLib/                # 2D graphics & Win32 event library
+      ├── images/                        # Toolbar & game object JPEG icons
+      └── Sample_Grids/                  # 3 ready-to-load arenas & screenshots
 ```
 
 </details>
@@ -220,11 +222,11 @@ GridRunners-Game/
    cd GridRunners-Game
    ```
 2. **Open in Visual Studio (`2019` / `2022` / `2026`)**
-   - Double-click `PT-Project.sln` *(if prompted to retarget from `v145` on an older VS version, accept to match your local toolset)*.
+   - Double-click `GridRunners/PT-Project.sln` *(if prompted to retarget from `v145` on an older VS version, accept to match your local toolset)*.
 3. **Build & Run**
    - Select **`Debug | Win32`** (or **`Release | Win32`**) and press **`Ctrl + F5`**.
 4. **Try Sample Arenas**
-   - Click **Open Grid** in Design Mode and enter `Sample_Grids\Sample_Grid_1.txt` (or `2` / `3`).
+   - Click **Open Grid** in Design Mode and enter `Sample_Grids\Sample_Grid_1.txt` (or `2` / `3`) when running from `GridRunners/`.
 
 ---
 
